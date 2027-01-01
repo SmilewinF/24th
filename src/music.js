@@ -1,88 +1,63 @@
-/* A small music-box tune over soft chords, written for this page and played
- * with Web Audio. Notes are MIDI numbers; melody notes are [beat, note]. */
+/* A bright, skipping tune for bells, strummed strings and a bouncing bass,
+ * written for this page and played with Web Audio. Major chords only.
+ * Notes are MIDI numbers; melody notes are [beat, note]. */
 
-const BEAT = 60 / 72;
+const BEAT = 60 / 116;
 export const BAR = BEAT * 4;
 
-const C = [48, 60, 64, 67];
-const Am = [45, 60, 64, 69];
-const F = [41, 60, 65, 69];
-const G = [43, 59, 62, 67];
-const Em = [40, 59, 64, 67];
+// [bass, the bass a fifth away, strummed notes]
+const C = [48, 55, [64, 67, 72]];
+const F = [53, 48, [65, 69, 72]];
+const G = [55, 50, [62, 67, 71]];
 
 export const TUNE = [
-  [C, [[0, 76], [2, 79]]],
-  [Am, [[0, 84], [1.5, 83], [2, 79]]],
-  [F, [[0, 81], [1.5, 79], [2.5, 77]]],
-  [G, [[0, 74], [2, 79]]],
+  [C, [[0, 79], [0.5, 76], [1, 79], [2, 84], [3, 79]]],
+  [C, [[0, 81], [1, 79], [2, 76]]],
+  [F, [[0, 77], [0.5, 81], [1, 84], [2, 81], [3, 77]]],
+  [C, [[0, 79], [1, 76], [2, 79]]],
+  [C, [[0, 79], [0.5, 76], [1, 79], [2, 84], [3, 79]]],
+  [F, [[0, 81], [1, 84], [2, 81], [3, 77]]],
+  [G, [[0, 79], [0.5, 81], [1, 83], [2, 79], [3, 74]]],
+  [C, [[0, 84], [1, 79], [2, 84]]],
+  [F, [[0, 81], [1, 81], [1.5, 84], [2.5, 81]]],
+  [C, [[0, 79], [1, 79], [1.5, 84], [2.5, 79]]],
+  [G, [[0, 74], [1, 79], [1.5, 83], [2.5, 79]]],
   [C, [[0, 76], [1, 79], [2, 84]]],
-  [Am, [[0, 83], [1.5, 81], [2.5, 76]]],
-  [F, [[0, 77], [1, 76], [2, 72]]],
-  [G, [[0, 74]]],
-  [F, [[0, 81], [2, 84]]],
-  [G, [[0, 83], [1.5, 79]]],
-  [Em, [[0, 79], [1.5, 76], [2.5, 71]]],
-  [Am, [[0, 72], [2, 76]]],
-  [F, [[0, 77], [1, 81], [2, 79]]],
-  [G, [[0, 74], [1.5, 76], [2.5, 79]]],
-  [C, [[0, 76], [2, 72]]],
-  [C, []],
+  [F, [[0, 84], [1, 81], [1.5, 84], [2.5, 89]]],
+  [C, [[0, 88], [1, 84], [2, 79]]],
+  [G, [[0, 83], [0.5, 81], [1, 79], [2, 81], [3, 83]]],
+  [C, [[0, 84], [1, 79], [2, 84]]],
 ];
 
 const pitch = (note) => 440 * 2 ** ((note - 69) / 12);
+// off-beats land a little late, which makes it skip
+const swing = (beat) => (beat % 1 ? beat + 0.12 : beat) * BEAT;
 
-function tone(ctx, out, { type = 'sine', freq, when, attack, length, peak }) {
+function pluck(ctx, out, type, freq, when, length, peak) {
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
   osc.type = type;
   osc.frequency.value = freq;
   gain.gain.setValueAtTime(0.0001, when);
-  gain.gain.linearRampToValueAtTime(peak, when + attack);
+  gain.gain.linearRampToValueAtTime(peak, when + 0.005);
   gain.gain.exponentialRampToValueAtTime(0.0001, when + length);
   osc.connect(gain).connect(out);
   osc.start(when);
-  osc.stop(when + length + 0.05);
+  osc.stop(when + length + 0.02);
 }
 
-/** A plucked music-box note: a pure tone with a quick, bright ping on top. */
-function pluck(ctx, out, note, when, peak) {
-  const freq = pitch(note);
-  tone(ctx, out, { freq, when, attack: 0.006, length: 2.4, peak });
-  tone(ctx, out, { freq: freq * 4, when, attack: 0.003, length: 0.5, peak: peak * 0.14 });
-}
-
-/** Where the notes go: straight out, plus a soft echo for a sense of space. */
-export function createRoom(ctx, out) {
-  const room = ctx.createGain();
-  const echo = ctx.createDelay(1);
-  const again = ctx.createGain();
-  const soften = ctx.createBiquadFilter();
-  echo.delayTime.value = BEAT * 0.75;
-  again.gain.value = 0.32;
-  soften.type = 'lowpass';
-  soften.frequency.value = 2200;
-  room.connect(out);
-  room.connect(echo).connect(soften).connect(again).connect(out);
-  again.connect(echo);
-  return room;
-}
-
-export function playBar(ctx, room, when, index) {
-  const [chord, melody] = TUNE[index % TUNE.length];
-  // the chord swells in under the bar and overlaps the next one
-  chord.forEach((note, i) =>
-    tone(ctx, room, {
-      type: i ? 'sine' : 'triangle',
-      freq: pitch(note),
-      when,
-      attack: BEAT,
-      length: BAR * 1.35,
-      peak: i ? 0.045 : 0.075,
-    }),
+export function playBar(ctx, out, when, index) {
+  const [[low, fifth, strings], melody] = TUNE[index % TUNE.length];
+  pluck(ctx, out, 'triangle', pitch(low), when, 0.42, 0.2);
+  pluck(ctx, out, 'triangle', pitch(fifth), when + 2 * BEAT, 0.42, 0.17);
+  [1, 1.5, 3, 3.5].forEach((beat) =>
+    strings.forEach((note, i) =>
+      pluck(ctx, out, 'triangle', pitch(note), when + swing(beat) + i * 0.012, 0.26, beat % 1 ? 0.04 : 0.065),
+    ),
   );
-  // a slow ripple through the chord, an octave up
-  [1, 2, 3, 2, 1, 2, 3, 2].forEach((i, step) =>
-    pluck(ctx, room, chord[i] + 12, when + (step * BEAT) / 2, step % 4 ? 0.035 : 0.05),
-  );
-  melody.forEach(([beat, note]) => pluck(ctx, room, note, when + beat * BEAT, 0.16));
+  melody.forEach(([beat, note]) => {
+    const at = when + swing(beat);
+    pluck(ctx, out, 'sine', pitch(note), at, 0.9, 0.2);
+    pluck(ctx, out, 'sine', pitch(note) * 3, at, 0.3, 0.035);
+  });
 }

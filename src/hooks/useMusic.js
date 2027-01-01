@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { BAR, createRoom, playBar } from '../music';
+import { BAR, playBar } from '../music';
 
 function startMusic() {
   const AudioCtor = window.AudioContext || window.webkitAudioContext;
@@ -8,9 +8,8 @@ function startMusic() {
   const ctx = new AudioCtor();
   const master = ctx.createGain();
   master.gain.setValueAtTime(0.0001, ctx.currentTime);
-  master.gain.linearRampToValueAtTime(0.8, ctx.currentTime + 1.5);
+  master.gain.linearRampToValueAtTime(0.8, ctx.currentTime + 0.3);
   master.connect(ctx.destination);
-  const room = createRoom(ctx, master);
   if (ctx.state === 'suspended') ctx.resume().catch(() => {});
 
   let bar = 0;
@@ -18,7 +17,7 @@ function startMusic() {
   const schedule = () => {
     // well ahead, because background tabs only wake once a second
     while (next < ctx.currentTime + 2.5) {
-      playBar(ctx, room, next, bar);
+      playBar(ctx, master, next, bar);
       next += BAR;
       bar += 1;
     }
@@ -38,7 +37,7 @@ function stopMusic(audio) {
   window.setTimeout(() => ctx.close().catch(() => {}), 500);
 }
 
-/** Soft background music. Off until asked for, as browsers require. */
+/** Cheerful background music. Off until asked for, as browsers require. */
 export function useMusic() {
   const [musicOn, setMusicOn] = useState(false);
   const audioRef = useRef(null);
