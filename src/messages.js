@@ -1,0 +1,28 @@
+/* One glowing lily per message. Any lily can be tapped, but the messages always
+ * appear in this order, so the last line here is always the last one read. */
+export const messages = [
+  "The world got a whole lot cuter the day you showed up",
+  "Somehow, you make even the most boring Tuesdays feel like a little adventure",
+  "Your laugh is genuinely one of my favourite things. Never stop being so ridiculously contagious",
+  "Thanks for being your wonderfully weird, lovely little self",
+  "You have this magic way of making people feel at home, even when they're miles away from it",
+  "I hope you know you're loved an absolutely ridiculous amount. Like, seriously.",
+  "Your kindness has probably made more people's days than you'll ever know.",
+  "Some people are just little gifts from the universe. You're definitely one of them.",
+  "You've survived some pretty tough days, and honestly? Look at you go. What a legend.",
+  "May life start handing you all the good stuff, because if anyone deserves it, it's you.",
+  "Having you in my life has made it a whole lot softer, sillier and happier.",
+  "You notice the tiniest things, and that's one of those little things that makes you so special.",
+  "I hope this year is extra gentle with you and throws in a ridiculous amount of happy surprises.",
+  "I'm proud of you on the big days, the little days and all the messy in-between ones.",
+  "A little reminder that you don't need to change a single thing about yourself. You're already pretty amazing.",
+  "Everything is just a little more fun when you're around. It's honestly unfair how much better you make things.",
+  "I hope life gives you a million tiny reasons to smile, preferably every single day.",
+  "Wherever life takes you, just know you've got a whole fan club over here.",
+  "You bring your own little sunshine everywhere you go, and it's honestly one of my favourite things about you.",
+  "Here's to all the memories we've made, the questionable decisions we've laughed about and all the chaos still waiting for us.",
+  "If you could borrow my eyes for five minutes, you'd finally understand just how special you are.",
+  "A whole lot of love, a little bit of chaos and this entire heart? All made with you in mind.",
+  "I hope you never run out of things to get excited about, places to go, dreams to dream and reasons to be a little delusional",
+  "Happy birthday, Maara. Never forget how loved, appreciated and ridiculously special you are. Here's to you, you lovely human ❤️",
+];

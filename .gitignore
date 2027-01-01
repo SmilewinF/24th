@@ -1,0 +1,7 @@
+node_modules/
+dist/
+
+# local only
+backup-original/
+.claude/
+skills-lock.json
