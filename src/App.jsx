@@ -9,7 +9,7 @@ import HeartScene from './scene/HeartScene';
 import Messages from './components/Messages';
 import { messages } from './messages';
 import { afterReading } from './scene/journey';
-import { useAmbientSound } from './hooks/useAmbientSound';
+import { useMusic } from './hooks/useMusic';
 import { EqualizerIcon, OrbitIcon, SoundIcon } from './components/Icons';
 
 function usePrefersReducedMotion() {
@@ -111,7 +111,7 @@ export default function App() {
   });
   const spotRefs = useRef([]);
   const reducedMotion = usePrefersReducedMotion();
-  const { soundOn, toggleSound } = useAmbientSound();
+  const { musicOn, toggleMusic } = useMusic();
 
   const readyRef = useRef(false);
   const readyTimerRef = useRef(null);
@@ -210,12 +210,12 @@ export default function App() {
           )}
           <button
             type="button"
-            className={`sound-btn${soundOn ? ' is-on' : ''}`}
-            onClick={toggleSound}
-            aria-pressed={soundOn}
+            className={`sound-btn${musicOn ? ' is-on' : ''}`}
+            onClick={toggleMusic}
+            aria-pressed={musicOn}
           >
-            {soundOn ? <EqualizerIcon /> : <SoundIcon />}
-            <span>{soundOn ? 'Heartbeat on' : 'Hear the heartbeat'}</span>
+            {musicOn ? <EqualizerIcon /> : <SoundIcon />}
+            <span>{musicOn ? 'Music on' : 'Play music'}</span>
           </button>
         </div>
       </footer>
