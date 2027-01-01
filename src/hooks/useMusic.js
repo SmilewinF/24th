@@ -8,7 +8,7 @@ function startMusic() {
   const ctx = new AudioCtor();
   const master = ctx.createGain();
   master.gain.setValueAtTime(0.0001, ctx.currentTime);
-  master.gain.linearRampToValueAtTime(0.8, ctx.currentTime + 0.3);
+  master.gain.linearRampToValueAtTime(0.42, ctx.currentTime + 0.3);
   master.connect(ctx.destination);
   if (ctx.state === 'suspended') ctx.resume().catch(() => {});
 
@@ -37,7 +37,7 @@ function stopMusic(audio) {
   window.setTimeout(() => ctx.close().catch(() => {}), 500);
 }
 
-/** Cheerful background music. Off until asked for, as browsers require. */
+/** Gentle background music. Off until asked for, as browsers require. */
 export function useMusic() {
   const [musicOn, setMusicOn] = useState(false);
   const audioRef = useRef(null);
